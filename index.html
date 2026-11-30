@@ -521,5 +521,16 @@ document.getElementById('zoomClose').addEventListener('click', function(e){
   document.getElementById('zoomModal').classList.remove('open');
 });
 </script>
+  <script>
+// Stop Cart from opening when photo is clicked
+document.addEventListener('click', function(e){
+  // If photo is clicked
+  if(e.target.tagName === 'IMG'){
+    e.stopPropagation(); // Stop the click that opens Cart
+    e.preventDefault();
+    return false;
+  }
+}, true);
+  </script>
 </body>
 </html>
