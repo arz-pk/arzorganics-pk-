@@ -496,5 +496,30 @@ setTimeout(arz2FinalSetup, 3000);
   makeZoom();
 })();
 </script>
+  <style>
+#zoomModal{z-index:999999 !important}
+#zoomClose{
+  z-index:1000000 !important;
+  pointer-events:auto !important;
+  top:10px !important; right:10px !important;
+  width:55px !important; height:55px !important;
+  font-size:35px !important;
+  background:#fff !important; color:#000 !important;
+  box-shadow:0 0 10px rgba(0,0,0,.5);
+}
+#zoomModal img{pointer-events:none !important}
+</style>
+
+<script>
+// Close zoom when clicking anywhere on the modal
+document.getElementById('zoomModal').addEventListener('click', function(){
+  this.classList.remove('open');
+});
+// Close zoom when clicking the X button
+document.getElementById('zoomClose').addEventListener('click', function(e){
+  e.stopPropagation();
+  document.getElementById('zoomModal').classList.remove('open');
+});
+</script>
 </body>
 </html>
