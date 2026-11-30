@@ -441,39 +441,21 @@ document.addEventListener('DOMContentLoaded', arz2FinalSetup);
 setTimeout(arz2FinalSetup, 1000);
 setTimeout(arz2FinalSetup, 3000);
 </script>
-<!-- ZOOM START - 15 Products ke liye -->
+<!-- ZOOM V3 START - For All Products -->
 <style>
-  .zoom-modal {
-    display: none;
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(0,0,0,0.85);
-    z-index: 9999;
-    justify-content: center;
-    align-items: center;
+  .zoom-modal{
+    display:none;position:fixed;top:0;left:0;
+    width:100%;height:100%;background:rgba(0,0,0,0.88);
+    z-index:99999;justify-content:center;align-items:center;
   }
-  .zoom-modal img {
-    max-width: 90%;
-    max-height: 90%;
-    border-radius: 12px;
-    background: white;
-    padding: 5px;
-  }
-  .zoom-modal span {
-    position: absolute;
-    top: 15px; right: 25px;
-    color: white;
-    font-size: 35px;
-    cursor: pointer;
-  }
-  /* Product ki photo pe haath lane pe cursor change hoga */
-  img { cursor: zoom-in; }
+  .zoom-modal img{max-width:92%;max-height:88%;border-radius:12px;background:#fff;padding:5px;}
+  .zoom-modal span{position:absolute;top:12px;right:22px;color:#fff;font-size:38px;cursor:pointer;}
+  img{cursor:zoom-in;}
 </style>
 
 <div class="zoom-modal" id="zoomModal">
   <span id="closeZoom">&times;</span>
-  <img id="zoomImg" src="">
+  <img id="zoomImg" src="" alt="">
 </div>
 
 <script>
@@ -481,22 +463,34 @@ setTimeout(arz2FinalSetup, 3000);
   const zoomImg = document.getElementById('zoomImg');
   const closeBtn = document.getElementById('closeZoom');
 
-  // Saari product images ko pakro
-  document.querySelectorAll('img').forEach(function(img){
-    img.addEventListener('click', function(){
-      // Agar ye choti si icon / logo hai to zoom mat karo
-      if(img.width < 100) return;
-      zoomImg.src = img.src;
-      modal.style.display = 'flex';
-    });
-  });
-
-  // Band karne ke liye
-  closeBtn.onclick = function(){ modal.style.display = 'none'; }
-  modal.onclick = function(e){
-    if(e.target === modal) modal.style.display = 'none';
+  function openZoom(src){
+    if(!src) return;
+    zoomImg.src = src;
+    modal.style.display = 'flex';
   }
-</script>
-<!-- ZOOM END -->
+
+  // Listen to every click on the whole page
+  document.addEventListener('click', function(e){
+    // Close modal if X or background is clicked
+    if(e.target === closeBtn || e.target === modal){
+      modal.style.display = 'none';
+      return;
+    }
+
+    // 1. If click is directly on an image
+    let img = e.target.closest('img');
+    if(img){
+      // Skip small icons / logos
+      if(img.naturalWidth < 100 && img.width < 100) return;
+      let src = img.currentSrc || img.src || img.getAttribute('data-src');
+      if(src){
+        e.preventDefault();
+        openZoom(src);
+      }
+      return;
+    }
+
+    // 2. If click is on a product card, find image inside it
+    let card = e.target.closest('a, div, article, li');
 </body>
 </html>
