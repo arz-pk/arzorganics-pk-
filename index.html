@@ -441,56 +441,60 @@ document.addEventListener('DOMContentLoaded', arz2FinalSetup);
 setTimeout(arz2FinalSetup, 1000);
 setTimeout(arz2FinalSetup, 3000);
 </script>
-<!-- ZOOM V3 START - For All Products -->
-<style>
-  .zoom-modal{
-    display:none;position:fixed;top:0;left:0;
-    width:100%;height:100%;background:rgba(0,0,0,0.88);
-    z-index:99999;justify-content:center;align-items:center;
-  }
-  .zoom-modal img{max-width:92%;max-height:88%;border-radius:12px;background:#fff;padding:5px;}
-  .zoom-modal span{position:absolute;top:12px;right:22px;color:#fff;font-size:38px;cursor:pointer;}
-  img{cursor:zoom-in;}
+  <style>
+#zoomModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99999;align-items:center;justify-content:center;padding:15px}
+#zoomModal.open{display:flex}
+#zoomModal img{max-width:95%;max-height:85%;border-radius:12px;background:#fff;object-fit:contain}
+#zoomClose{position:absolute;top:12px;right:15px;background:#fff;border:0;font-size:30px;line-height:1;width:48px;height:48px;border-radius:50%;cursor:pointer}
+.my-zoom-btn{display:block;width:100%;margin-top:8px;padding:10px 0;border:0;border-radius:8px;background:#111;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
 </style>
 
-<div class="zoom-modal" id="zoomModal">
-  <span id="closeZoom">&times;</span>
-  <img id="zoomImg" src="" alt="">
+<div id="zoomModal">
+<button id="zoomClose">×</button>
+<img id="zoomBigImg" src="">
 </div>
 
 <script>
-  const modal = document.getElementById('zoomModal');
-  const zoomImg = document.getElementById('zoomImg');
-  const closeBtn = document.getElementById('closeZoom');
+(function(){
+  var modal = document.getElementById('zoomModal');
+  var big = document.getElementById('zoomBigImg');
+  document.getElementById('zoomClose').onclick = function(){ modal.classList.remove('open'); };
+  modal.onclick = function(e){ if(e.target===modal) modal.classList.remove('open'); };
 
-  function openZoom(src){
-    if(!src) return;
-    zoomImg.src = src;
-    modal.style.display = 'flex';
-  }
+  function makeZoom(){
+    var allImgs = document.querySelectorAll('img');
+    allImgs.forEach(function(img){
+      if(img.id==='zoomBigImg') return;
+      if(img.width < 50) return; // choti icons skip
+      if(img.closest('header') || img.closest('nav')) return;
 
-  // Listen to every click on the whole page
-  document.addEventListener('click', function(e){
-    // Close modal if X or background is clicked
-    if(e.target === closeBtn || e.target === modal){
-      modal.style.display = 'none';
-      return;
-    }
-
-    // 1. If click is directly on an image
-    let img = e.target.closest('img');
-    if(img){
-      // Skip small icons / logos
-      if(img.naturalWidth < 100 && img.width < 100) return;
-      let src = img.currentSrc || img.src || img.getAttribute('data-src');
-      if(src){
-        e.preventDefault();
-        openZoom(src);
+      // us image ka card dhoondo - jahan Add to Cart / WhatsApp button hai
+      var card = img.parentElement;
+      // upar tak jao jab tak button na mil jaye
+      for(var i=0;i<5;i++){
+        if(!card) break;
+        if(card.querySelector('button, a[href*="wa.me"], a[href*="whatsapp"]')) break;
+        card = card.parentElement;
       }
-      return;
-    }
+      if(!card) card = img.parentElement;
+      if(card.querySelector('.my-zoom-btn')) return;
 
-    // 2. If click is on a product card, find image inside it
-    let card = e.target.closest('a, div, article, li');
+      var btn = document.createElement('button');
+      btn.className = 'my-zoom-btn';
+      btn.type = 'button';
+      btn.textContent = '🔍 Zoom';
+      btn.onclick = function(e){
+        e.preventDefault(); e.stopPropagation();
+        big.src = img.currentSrc || img.src;
+        modal.classList.add('open');
+      };
+      card.appendChild(btn);
+    });
+  }
+  // baar baar check karo taake 15 products load hone ke baad bhi lag jaye
+  setInterval(makeZoom, 800);
+  makeZoom();
+})();
+</script>
 </body>
 </html>
