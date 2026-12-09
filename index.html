@@ -402,5 +402,23 @@ updateCount();
 </script>
 </body>
 </html>
+  <!-- FINAL 1 CODE - CART + ZOOM DONO -->
+<div id="arz-cart-btn" onclick="window.location.href='cart.html'">🛒 Cart Products <span id="arz-count">0</span></div>
+<div id="zoom-box" onclick="closeZoom()"><span id="zoom-close">X</span><img id="zoom-img" src=""></div>
+<style>
+#arz-cart-btn{position:fixed; bottom:20px; right:15px; z-index:999999; background:white; border:2px solid #1a3c34; border-radius:16px; padding:10px 14px; cursor:pointer; font-weight:700; font-size:13px;}
+#arz-cart-btn span{background:red; color:white; border-radius:50%; padding:2px 7px; font-size:11px;}
+.arz-add-btn{display:block; width:100%; background:#1a3c34; color:white; border:none; padding:11px; font-size:14px; font-weight:600; border-radius:8px; cursor:pointer; margin-top:10px;}
+#zoom-box{display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999999; justify-content:center; align-items:center;}
+#zoom-box img{max-width:90%; max-height:85%; border-radius:12px; border:3px solid white;}
+#zoom-close{position:absolute; top:15px; right:20px; color:white; font-size:30px; cursor:pointer;}
+</style>
+<script>
+function addToCart(name, price){ let cart=JSON.parse(localStorage.getItem('arz_cart')||'[]'); let f=cart.find(i=>i.name===name); if(f){f.qty+=1;}else{cart.push({name:name,price:price,qty:1});} localStorage.setItem('arz_cart',JSON.stringify(cart)); updateCount(); alert(name+" Added to Cart ✅"); }
+function updateCount(){ let cart=JSON.parse(localStorage.getItem('arz_cart')||'[]'); let t=0; cart.forEach(i=>t+=i.qty); document.getElementById('arz-count').innerText=t; }
+function openZoom(src){ document.getElementById('zoom-img').src=src; document.getElementById('zoom-box').style.display='flex'; }
+function closeZoom(){ document.getElementById('zoom-box').style.display='none'; }
+document.querySelectorAll('.card').forEach(card=>{ if(card.querySelector('.arz-add-btn')) return; let title=card.querySelector('h3')?card.querySelector('h3').innerText:"Product"; let pt=card.querySelector('.p')?card.querySelector('.p').innerText:"Rs 0"; let price=parseInt(pt.replace(/[^0-9]/g,''))||0; let btn=document.createElement('button'); btn.className='arz-add-btn'; btn.innerText='Add to Cart'; btn.onclick=function(e){e.stopPropagation(); addToCart(title,price);}; card.appendChild(btn); let img=card.querySelector('img'); if(img){ img.style.cursor='zoom-in'; img.onclick=function(e){e.stopPropagation(); openZoom(this.src);} } }); updateCount();
+</script>                                   
 </body>
 </html>
