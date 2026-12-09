@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><title>Cart - ARZ ORGANICS</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:Arial; padding:15px; background:#fffaf5;} .item{display:flex; justify-content:space-between; background:#fff; border:1px solid #eee; padding:10px; border-radius:10px; margin-bottom:10px;} .item button{padding:5px 10px;} .box{background:#fff3e0; padding:15px; border-radius:10px;} .wa{background:#25D366; color:white; padding:14px; width:100%; font-size:18px; border:none; border-radius:10px; margin-top:10px;} .back{background:#333; color:white; padding:12px; width:100%; border:none; border-radius:10px; margin-top:10px;}</style></head>
+<body><h1>🛒 Cart Products</h1><div id="list"></div>
+<div class="box"><p id="sub">Subtotal: Rs. 0</p><p id="del">Delivery Charges: -</p><h2 id="tot">Total: Rs. 0</h2><p style="font-size:13px; color:green;">Rs. 2000+ par Delivery FREE</p></div>
+<a id="wa" href="#"><button class="wa">WhatsApp Par Order Karein 📲</button></a>
+<a href="index.html"><button class="back">Continue Shopping</button></a>
+<script>
+function load(){ let cart=JSON.parse(localStorage.getItem('arz_cart')||'[]'); let list=document.getElementById('list'); list.innerHTML=""; let sub=0; let msg="Salam ARZ ORGANICS! Mujhe ye order karna hai:%0A%0A"; if(cart.length==0) list.innerHTML="<p>Cart khali hai</p>";
+cart.forEach((it,i)=>{ sub+=it.price*it.qty; msg+=`${it.name} - ${it.qty} x Rs.${it.price} = Rs.${it.price*it.qty}%0A`; list.innerHTML+=`<div class="item"><div><b>${it.name}</b><br>Rs.${it.price} x ${it.qty} = Rs.${it.price*it.qty}</div><div><button onclick="chg(${i},-1)">-</button> ${it.qty} <button onclick="chg(${i},1)">+</button> <button onclick="rem(${i})">X</button></div></div>`; });
+let del=0; if(cart.length>0 && sub<2000) del=200; let tot=sub+del; msg+=`%0ASubtotal: Rs.${sub}%0ADelivery: ${del==0?'FREE':'Rs.'+del}%0ATotal: Rs.${tot}`;
+document.getElementById('sub').innerText="Subtotal: Rs. "+sub; document.getElementById('del').innerText="Delivery Charges: "+(cart.length==0?"-":(del==0?'FREE':'Rs. '+del)); document.getElementById('tot').innerText="Total: Rs. "+tot; document.getElementById('wa').href="https://wa.me/923046887273?text="+msg; }
+function chg(i,c){ let cart=JSON.parse(localStorage.getItem('arz_cart')||'[]'); cart[i].qty+=c; if(cart[i].qty<=0) cart.splice(i,1); localStorage.setItem('arz_cart',JSON.stringify(cart)); load(); }
+function rem(i){ let cart=JSON.parse(localStorage.getItem('arz_cart')||'[]'); cart.splice(i,1); localStorage.setItem('arz_cart',JSON.stringify(cart)); load(); } load();
+</script></body></html>
