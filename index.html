@@ -611,5 +611,57 @@ document.querySelectorAll('a[href*="cart"], #cart-btn, .cart-btn').forEach(btn =
   btn.setAttribute('href', 'cart.html');
 });
 </script>
+  <style>
+/* Hide Old Cart Popup Forever */
+#cart-popup, .cart-popup, #your-cart, .your-cart {
+  display: none !important;
+  visibility: hidden !important;
+}
+.product img {
+  width: 100% !important;
+  height: 280px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+</style>
+
+<script>
+// Stop Old Popup Cart
+window.showCart = function(){ window.location.href = 'cart.html'; };
+window.openCart = function(){ window.location.href = 'cart.html'; };
+
+// Stop Product Card Click - Only Button Will Add
+document.querySelectorAll('.product').forEach(card => {
+  card.removeAttribute('onclick');
+  card.addEventListener('click', function(e){
+    if(!e.target.closest('button')){
+      e.stopPropagation();
+      e.preventDefault();
+      return false;
+    }
+  }, true);
+});
+
+// Correct Add to Cart - No Popup, Only Save
+function addToCart(name, price){
+  let cart = JSON.parse(localStorage.getItem('arz_cart') || '[]');
+  let found = cart.find(item => item.name === name);
+  if(found){ found.qty += 1; }
+  else{ cart.push({name: name, price: price, qty: 1}); }
+  localStorage.setItem('arz_cart', JSON.stringify(cart));
+  alert(name + " Added to Cart ✅ - Open Cart to Checkout");
+}
+
+// Cart Button -> Go to Separate cart.html Page
+document.querySelectorAll('a[href*="cart"], #cart-btn, .cart-btn, button').forEach(btn => {
+  if(btn.innerText && btn.innerText.toLowerCase().includes('cart products')){
+    btn.onclick = function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = 'cart.html';
+    };
+  }
+});
+</script>
 </body>
 </html>
