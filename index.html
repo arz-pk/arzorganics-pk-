@@ -574,5 +574,42 @@ document.addEventListener('click', function(e){
   <p><b>Rs. 450</b></p>
   <button onclick="addToCart('Milky Honey Soap 100g', 450)">Add to Cart</button>
 </div>
+  <style>
+.product img {
+  width: 100% !important;
+  height: 280px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+</style>
+
+<script>
+// 1. Stop auto add to cart on product card click - Only Add to Cart button will work
+document.querySelectorAll('.product').forEach(card => {
+  card.removeAttribute('onclick');
+  card.addEventListener('click', function(e){
+    if(!e.target.closest('button')){
+      e.stopPropagation();
+      e.preventDefault();
+      return false;
+    }
+  }, true);
+});
+
+// 2. Correct Add to Cart Function
+function addToCart(name, price){
+  let cart = JSON.parse(localStorage.getItem('arz_cart') || '[]');
+  let found = cart.find(item => item.name === name);
+  if(found){ found.qty += 1; }
+  else{ cart.push({name: name, price: price, qty: 1}); }
+  localStorage.setItem('arz_cart', JSON.stringify(cart));
+  alert(name + " Added to Cart ✅");
+}
+
+// 3. Open Separate Cart Page on Cart Button Click
+document.querySelectorAll('a[href*="cart"], #cart-btn, .cart-btn').forEach(btn => {
+  btn.setAttribute('href', 'cart.html');
+});
+</script>
 </body>
 </html>
